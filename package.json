@@ -1,0 +1,36 @@
+{
+  "name": "mcp-transport-talk",
+  "version": "1.0.0",
+  "description": "Companion code for 'From SSE to Streamable HTTP' — MCP Dev Summit Bengaluru 2026. Note: 'SSE' here means the deprecated dual-endpoint HTTP+SSE architecture, not the SSE format itself (which is still used inside Streamable HTTP).",
+  "author": "Animesh Pathak <@sonichigo>",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:stdio": "tsx src/stdio-server/index.ts",
+    "dev:http-sse": "tsx src/http-sse-server-deprecated/index.ts",
+    "dev:streamable": "tsx src/streamable-http-server/index.ts",
+    "dev:all": "concurrently -n stdio,http-sse,streamable -c blue,red,green \"pnpm dev:stdio\" \"pnpm dev:http-sse\" \"pnpm dev:streamable\"",
+    "client": "tsx clients/test-client.ts",
+    "demo:lb": "tsx scripts/load-balancer-sim.ts",
+    "demo:lb:dual-endpoint": "bash scripts/load-test-dual-endpoint.sh",
+    "demo:lb:streamable": "bash scripts/load-test-streamable.sh",
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.0",
+    "express": "^4.21.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "concurrently": "^9.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}
